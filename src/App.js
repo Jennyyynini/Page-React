@@ -1,25 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+import { Navigate } from './components/Navigate.jsx';
+import { Home } from './pages/Home.jsx';
+import { Cats } from './pages/Cats.jsx';
+import { HuiHui } from './pages/Huihui.jsx';
+import { Macchiato } from './pages/Macchiato.jsx';
+import { HuaHua } from './pages/Huahua.jsx';
+import { Chris } from './pages/Chris.jsx';
+
+export function App() {
+    return (
+        <div>
+            <Navigate />
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/cats" element={<Cats />} />
+                <Route path="/cats/huihui" element={<HuiHui />} />
+                <Route path="/cats/macchiato" element={<Macchiato />} />
+                <Route path="/cats/huahua" element={<HuaHua />} />
+                <Route path="/cats/chris" element={<Chris />} />
+            </Routes>
+        </div>
+    );
 }
-
-export default App;
